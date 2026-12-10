@@ -3,6 +3,8 @@
 **A free [JSFX](https://www.reaper.fm/sdk/js/) plugin for REAPER: the quiet hiss of an analog mixing console. By Heavy Water Audio.**
 **GUI made in [Facelift](https://github.com/heavywateraudio/facelift-jsfx).**
 
+**[Full CNF guide: project set-up, the three roles, the sound and every control →](https://heavywateraudio.com/console-noise-floor/)**
+
 Latest CNF version is [1.0.3](https://github.com/heavywateraudio/cnf-jsfx/releases/tag/cnf-facelift-v1.0.3).
 
 A real console is never silent. Every channel, bus and output amp adds a little noise.
