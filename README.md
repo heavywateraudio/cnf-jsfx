@@ -3,6 +3,8 @@
 **A free [JSFX](https://www.reaper.fm/sdk/js/) plugin for REAPER: the quiet hiss of an analog mixing console. By Heavy Water Audio.**
 **GUI made in [Facelift](https://github.com/heavywateraudio/facelift-jsfx).**
 
+Latest CNF version is [1.0.3](https://github.com/heavywateraudio/cnf-jsfx/releases/tag/cnf-facelift-v1.0.3).
+
 A real console is never silent. Every channel, bus and output amp adds a little noise.
 That noise is part of why a console mix feels full and alive.
 CNF puts that noise floor back into your mix.
@@ -251,7 +253,7 @@ It's one file with everything inside.
 ## Scripts
 
 Four REAPER scripts put CNF on all your tracks at once, or take it off.
-Download them from the same release as `CNF_Facelift.jsfx`.
+[Download](https://github.com/heavywateraudio/cnf-jsfx/releases) them from the Assets of the same release as `CNF_Facelift.jsfx`.
 
 | Script | What it does |
 |---|---|
