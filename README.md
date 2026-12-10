@@ -248,6 +248,30 @@ It's one file with everything inside.
 5. Search for `CNF Console Noise Floor` and add it to your tracks.
 6. On the master track, set CNF to **Master**.
 
+## Scripts
+
+Four REAPER scripts put CNF on all your tracks at once, or take it off.
+Download them from the same release as `CNF_Facelift.jsfx`.
+
+| Script | What it does |
+|---|---|
+| `CNF_Insert_All_Tracks.lua` | Puts CNF first on every track, Role Channel. The master is not changed. |
+| `CNF_Insert_All_Tracks_And_Master.lua` | The same, plus CNF first on the master, Role Master. |
+| `CNF_Remove_All_Tracks_Keep_Master.lua` | Takes CNF off every track. The master is not changed. |
+| `CNF_Remove_All_Tracks.lua` | Takes CNF off every track and the master. |
+
+- They find CNF by its name, `CNF Console Noise Floor`. Renaming CNF in REAPER does not hide it.
+- A CNF already on a track is moved to the first slot, never added twice.
+- The Insert scripts add the file `CNF_Facelift.jsfx`, so keep that file name. They also turn on CNF's mixer view.
+- Each script is one undo step and ends with a small window that shows what it changed.
+
+To install them:
+
+1. In REAPER, open **Options > Show REAPER resource path**.
+2. Copy the four `.lua` files into the `Scripts` folder.
+3. Open **Actions > Show action list**.
+4. Click **New action > Load ReaScript** and pick the four files.
+
 ## Credits
 
 - DSP: Andy Rx (Heavy Water Audio), v0.1.06, MIT License.
