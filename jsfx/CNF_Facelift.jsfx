@@ -2,12 +2,12 @@ desc:CNF Console Noise Floor
 // FACELIFT-CARD v1
 // DSP by Heavy Water Audio/Andy Rx, v.0.1.06
 // DSP license: MIT
-// GUI by Heavy Water Audio/Andy Rx, v 1.0.3, MIT
-// serial [32ba5777]
+// GUI by Heavy Water Audio/Andy Rx, v 1.3, MIT
+// serial [5c7bd4bc]
 // 2026
 // contact: andy@heavywateraudio.com
 // note:
-// made with Facelift v1.3.34; Facelift code under the Facelift License: https://github.com/heavywateraudio
+// made with Facelift v1.3.39; Facelift code under the Facelift License: https://github.com/heavywateraudio
 // FACELIFT-CARD END
 
 // =============================================================================
@@ -193,7 +193,7 @@ gfx_ext_flags = gfx_ext_flags | 256;
 pub_int=0;
 
 // === FACELIFT BEGIN init v1 ===
-// === FACELIFT JOIN v1 32ba5777-9140-4367-83eb-c3c089398850 ===
+// === FACELIFT JOIN v1 5c7bd4bc-5a6a-4c76-bdea-1f0296d6c110 ===
 
 runtime_scale = 1.0;
 runtime_dim = 1;
@@ -1749,19 +1749,19 @@ RUNTIME_WIDGET_OFF = RUNTIME_GEOM_WIDTH;
 RUNTIME_COLOR_OFF = RUNTIME_GEOM_WIDTH + RUNTIME_WIDGET_WIDTH;
 RUNTIME_TEMP_OFF = RUNTIME_GEOM_WIDTH + RUNTIME_WIDGET_WIDTH + RUNTIME_COLOR_WIDTH;
 RUNTIME_ARENA_WORDS = RUNTIME_GEOM_WIDTH + RUNTIME_WIDGET_WIDTH + RUNTIME_COLOR_WIDTH + RUNTIME_TEMP_WIDTH;
-fl32ba5777_last_mouse_cap = 0;
+fl5c7bd4bc_last_mouse_cap = 0;
 RUNTIME_OWNER = 0;
-fl32ba5777_drag_anchor_y = 0;
-fl32ba5777_drag_anchor_v = 0;
-fl32ba5777_gesture_last_id = 0;
-fl32ba5777_gesture_last_t = 0;
-fl32ba5777_mom_held = 0;
-fl32ba5777_edit_owner = 0;
-strcpy(#fl32ba5777_edit_buf, "");
-fl32ba5777_key_c = 0;
-fl32ba5777_key_ed = 0;
-fl32ba5777_key_mom = 0;
-fl32ba5777_key_v = 0;
+fl5c7bd4bc_drag_anchor_y = 0;
+fl5c7bd4bc_drag_anchor_v = 0;
+fl5c7bd4bc_gesture_last_id = 0;
+fl5c7bd4bc_gesture_last_t = 0;
+fl5c7bd4bc_mom_held = 0;
+fl5c7bd4bc_edit_owner = 0;
+strcpy(#fl5c7bd4bc_edit_buf, "");
+fl5c7bd4bc_key_c = 0;
+fl5c7bd4bc_key_ed = 0;
+fl5c7bd4bc_key_mom = 0;
+fl5c7bd4bc_key_v = 0;
 function edit_has_digit_private(srcstr)
   local(n, i, c, r)
 (
@@ -1796,10 +1796,10 @@ function edit_parse_private(srcstr)
   );
   sign * (ip + fp);
 );
-fl32ba5777_last_slider2 = 0;
-fl32ba5777_last_slider3 = 0;
-fl32ba5777_last_slider1 = 0;
-fl32ba5777_last_slider6 = 0;
+fl5c7bd4bc_last_slider2 = 0;
+fl5c7bd4bc_last_slider3 = 0;
+fl5c7bd4bc_last_slider1 = 0;
+fl5c7bd4bc_last_slider6 = 0;
 runtime_knob_init(1, 0, 1, 1, 0, 50, 1);
 runtime_button_init(2, 0, 1, 1, 0, 1, 1);
 runtime_button_init_radio(3, 0, 1, 4, 0, 2, 1, 0);
@@ -1816,17 +1816,17 @@ cnf_bypass = slider3;
 floor(slider1 + 0.5) < 2 ? follower_role = floor(slider1 + 0.5);
 
 // === FACELIFT BEGIN sync v1 ===
-RUNTIME_OWNER == 0 && slider2 != fl32ba5777_last_slider2 ? (runtime_knob_set(1, slider2); fl32ba5777_last_slider2 = slider2;);
-RUNTIME_OWNER == 0 && slider3 != fl32ba5777_last_slider3 ? (runtime_button_set(2, slider3); fl32ba5777_last_slider3 = slider3;);
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(3, slider1););
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(4, slider1););
-RUNTIME_OWNER == 0 && slider6 != fl32ba5777_last_slider6 ? (runtime_knob_set(1, slider6); fl32ba5777_last_slider6 = slider6;);
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(6, slider1); fl32ba5777_last_slider1 = slider1;);
+RUNTIME_OWNER == 0 && slider2 != fl5c7bd4bc_last_slider2 ? (runtime_knob_set(1, slider2); fl5c7bd4bc_last_slider2 = slider2;);
+RUNTIME_OWNER == 0 && slider3 != fl5c7bd4bc_last_slider3 ? (runtime_button_set(2, slider3); fl5c7bd4bc_last_slider3 = slider3;);
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(3, slider1););
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(4, slider1););
+RUNTIME_OWNER == 0 && slider6 != fl5c7bd4bc_last_slider6 ? (runtime_knob_set(1, slider6); fl5c7bd4bc_last_slider6 = slider6;);
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(6, slider1); fl5c7bd4bc_last_slider1 = slider1;);
 // === FACELIFT END sync ===
 @block
 // === FACELIFT BEGIN slider_rerun v1 ===
-fl32ba5777_slider_dirty ? (
-fl32ba5777_slider_dirty = 0;
+fl5c7bd4bc_slider_dirty ? (
+fl5c7bd4bc_slider_dirty = 0;
 cnf_noise_level_db = floor(slider2 + 0.5);
 cnf_noise_level_db < 0 ? cnf_noise_level_db = 0;
 cnf_noise_level_db > 50 ? cnf_noise_level_db = 50;
@@ -2319,17 +2319,17 @@ topology==1 ? ( spl0 *= abcomp_gain; spl1 *= abcomp_gain; );
 
 // === FACELIFT BEGIN sample_end v1 ===
 cnf_noise_peak * 0 == 0 ? (
-  fl32ba5777_read_last1 = cnf_noise_peak;
-  fl32ba5777_read_set1 ? (
-    fl32ba5777_read_lo1 = min(fl32ba5777_read_lo1, cnf_noise_peak);
-    fl32ba5777_read_hi1 = max(fl32ba5777_read_hi1, cnf_noise_peak);
+  fl5c7bd4bc_read_last1 = cnf_noise_peak;
+  fl5c7bd4bc_read_set1 ? (
+    fl5c7bd4bc_read_lo1 = min(fl5c7bd4bc_read_lo1, cnf_noise_peak);
+    fl5c7bd4bc_read_hi1 = max(fl5c7bd4bc_read_hi1, cnf_noise_peak);
   ) : (
-    fl32ba5777_read_lo1 = cnf_noise_peak;
-    fl32ba5777_read_hi1 = cnf_noise_peak;
-    fl32ba5777_read_set1 = 1;
+    fl5c7bd4bc_read_lo1 = cnf_noise_peak;
+    fl5c7bd4bc_read_hi1 = cnf_noise_peak;
+    fl5c7bd4bc_read_set1 = 1;
   );
 ) : (
-  fl32ba5777_read_last1 = 0;
+  fl5c7bd4bc_read_last1 = 0;
 );
 // === FACELIFT END sample_end ===
 @gfx 734 386
@@ -2636,271 +2636,271 @@ cnf_embedded_tcp_mcp ? (
 );
 // === FACELIFT BEGIN gfx v3 ===
 (gfx_ext_flags & 1) == 0 ? (
-fl32ba5777_gfx_seen = time_precise();
+fl5c7bd4bc_gfx_seen = time_precise();
 runtime_ox = 0; runtime_oy = 0;
-fl32ba5777_mx = mouse_x; fl32ba5777_my = mouse_y;
-RUNTIME_OWNER == 0 && slider2 != fl32ba5777_last_slider2 ? (runtime_knob_set(1, slider2); fl32ba5777_last_slider2 = slider2;);
-RUNTIME_OWNER == 0 && slider3 != fl32ba5777_last_slider3 ? (runtime_button_set(2, slider3); fl32ba5777_last_slider3 = slider3;);
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(3, slider1););
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(4, slider1););
-RUNTIME_OWNER == 0 && slider6 != fl32ba5777_last_slider6 ? (runtime_knob_set(1, slider6); fl32ba5777_last_slider6 = slider6;);
-RUNTIME_OWNER == 0 && slider1 != fl32ba5777_last_slider1 ? (runtime_button_set(6, slider1); fl32ba5777_last_slider1 = slider1;);
+fl5c7bd4bc_mx = mouse_x; fl5c7bd4bc_my = mouse_y;
+RUNTIME_OWNER == 0 && slider2 != fl5c7bd4bc_last_slider2 ? (runtime_knob_set(1, slider2); fl5c7bd4bc_last_slider2 = slider2;);
+RUNTIME_OWNER == 0 && slider3 != fl5c7bd4bc_last_slider3 ? (runtime_button_set(2, slider3); fl5c7bd4bc_last_slider3 = slider3;);
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(3, slider1););
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(4, slider1););
+RUNTIME_OWNER == 0 && slider6 != fl5c7bd4bc_last_slider6 ? (runtime_knob_set(1, slider6); fl5c7bd4bc_last_slider6 = slider6;);
+RUNTIME_OWNER == 0 && slider1 != fl5c7bd4bc_last_slider1 ? (runtime_button_set(6, slider1); fl5c7bd4bc_last_slider1 = slider1;);
 runtime_set_scale(min(gfx_w / 734, gfx_h / 386));
-fl32ba5777_show_when3 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when4 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when7 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when9 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when10 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when11 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when12 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when13 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when14 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when15 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when16 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when17 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when18 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when19 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when20 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when24 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when25 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when26 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when27 = floor(slider1 + 0.5) == 2;
-fl32ba5777_show_when28 = floor(slider1 + 0.5) == 2;
-RUNTIME_OWNER == 1 && !fl32ba5777_show_when3 ? RUNTIME_OWNER = 0;
-RUNTIME_OWNER == 2 && !fl32ba5777_show_when4 ? RUNTIME_OWNER = 0;
-RUNTIME_OWNER == 5 && !fl32ba5777_show_when7 ? RUNTIME_OWNER = 0;
-fl32ba5777_edit_owner == 5 && !fl32ba5777_show_when7 ? (fl32ba5777_edit_owner = 0; strcpy(#fl32ba5777_edit_buf, ""););
-fl32ba5777_mouse_down = (mouse_cap & 1) && !(fl32ba5777_last_mouse_cap & 1);
-fl32ba5777_mouse_held = (mouse_cap & 1) && (fl32ba5777_last_mouse_cap & 1);
-fl32ba5777_mouse_up = !(mouse_cap & 1) && (fl32ba5777_last_mouse_cap & 1);
-fl32ba5777_right_down = (mouse_cap & 2) && (fl32ba5777_last_mouse_cap & 2) == 0;
-fl32ba5777_fine = (mouse_cap & 4);
-fl32ba5777_fine_edge = (mouse_cap & 4) != (fl32ba5777_last_mouse_cap & 4);
-fl32ba5777_tri_scale > 0 ? runtime_set_scale(fl32ba5777_tri_scale);
-fl32ba5777_tri_hit = fl32ba5777_mx + fl32ba5777_my >= min(gfx_w, 734 * runtime_scale) + min(gfx_h, 386 * runtime_scale) - 25 - 1 && fl32ba5777_mx < min(gfx_w, 734 * runtime_scale) && fl32ba5777_my < min(gfx_h, 386 * runtime_scale);
-fl32ba5777_mouse_down && fl32ba5777_tri_hit ? (fl32ba5777_gfx_seen - fl32ba5777_tri_up_t <= 0.3 ? (fl32ba5777_tri_scale = 1; runtime_set_scale(1); fl32ba5777_tri_drag = 0; fl32ba5777_tri_up_t = 0;) : (fl32ba5777_tri_drag = 1; fl32ba5777_tri_ax = fl32ba5777_mx + fl32ba5777_my; fl32ba5777_tri_s0 = runtime_scale;); fl32ba5777_mouse_down = 0;);
-fl32ba5777_tri_drag && fl32ba5777_mouse_held && fl32ba5777_mx + fl32ba5777_my != fl32ba5777_tri_ax && fl32ba5777_tri_ax > 0 ? (fl32ba5777_tri_scale = max(0.5, min(3, fl32ba5777_tri_s0 * (fl32ba5777_mx + fl32ba5777_my) / fl32ba5777_tri_ax)); runtime_set_scale(fl32ba5777_tri_scale););
-fl32ba5777_tri_drag && fl32ba5777_mouse_up ? (fl32ba5777_tri_drag = 0; fl32ba5777_tri_up_t = fl32ba5777_gfx_seen;);
-fl32ba5777_gesture_time = time_precise();
-fl32ba5777_edit_entered = 0;
-fl32ba5777_key_ed = fl32ba5777_edit_owner;
+fl5c7bd4bc_show_when3 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when4 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when7 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when9 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when10 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when11 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when12 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when13 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when14 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when15 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when16 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when17 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when18 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when19 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when20 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when24 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when25 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when26 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when27 = floor(slider1 + 0.5) == 2;
+fl5c7bd4bc_show_when28 = floor(slider1 + 0.5) == 2;
+RUNTIME_OWNER == 1 && !fl5c7bd4bc_show_when3 ? RUNTIME_OWNER = 0;
+RUNTIME_OWNER == 2 && !fl5c7bd4bc_show_when4 ? RUNTIME_OWNER = 0;
+RUNTIME_OWNER == 5 && !fl5c7bd4bc_show_when7 ? RUNTIME_OWNER = 0;
+fl5c7bd4bc_edit_owner == 5 && !fl5c7bd4bc_show_when7 ? (fl5c7bd4bc_edit_owner = 0; strcpy(#fl5c7bd4bc_edit_buf, ""););
+fl5c7bd4bc_mouse_down = (mouse_cap & 1) && !(fl5c7bd4bc_last_mouse_cap & 1);
+fl5c7bd4bc_mouse_held = (mouse_cap & 1) && (fl5c7bd4bc_last_mouse_cap & 1);
+fl5c7bd4bc_mouse_up = !(mouse_cap & 1) && (fl5c7bd4bc_last_mouse_cap & 1);
+fl5c7bd4bc_right_down = (mouse_cap & 2) && (fl5c7bd4bc_last_mouse_cap & 2) == 0;
+fl5c7bd4bc_fine = (mouse_cap & 4);
+fl5c7bd4bc_fine_edge = (mouse_cap & 4) != (fl5c7bd4bc_last_mouse_cap & 4);
+fl5c7bd4bc_tri_scale > 0 ? runtime_set_scale(fl5c7bd4bc_tri_scale);
+fl5c7bd4bc_tri_hit = fl5c7bd4bc_mx + fl5c7bd4bc_my >= min(gfx_w, 734 * runtime_scale) + min(gfx_h, 386 * runtime_scale) - 20 - 1 && fl5c7bd4bc_mx < min(gfx_w, 734 * runtime_scale) && fl5c7bd4bc_my < min(gfx_h, 386 * runtime_scale);
+fl5c7bd4bc_mouse_down && fl5c7bd4bc_tri_hit ? (fl5c7bd4bc_gfx_seen - fl5c7bd4bc_tri_up_t <= 0.3 ? (fl5c7bd4bc_tri_scale = 1; runtime_set_scale(1); fl5c7bd4bc_tri_drag = 0; fl5c7bd4bc_tri_up_t = 0;) : (fl5c7bd4bc_tri_drag = 1; fl5c7bd4bc_tri_ax = fl5c7bd4bc_mx + fl5c7bd4bc_my; fl5c7bd4bc_tri_s0 = runtime_scale;); fl5c7bd4bc_mouse_down = 0;);
+fl5c7bd4bc_tri_drag && fl5c7bd4bc_mouse_held && fl5c7bd4bc_mx + fl5c7bd4bc_my != fl5c7bd4bc_tri_ax && fl5c7bd4bc_tri_ax > 0 ? (fl5c7bd4bc_tri_scale = max(0.5, min(3, fl5c7bd4bc_tri_s0 * (fl5c7bd4bc_mx + fl5c7bd4bc_my) / fl5c7bd4bc_tri_ax)); runtime_set_scale(fl5c7bd4bc_tri_scale););
+fl5c7bd4bc_tri_drag && fl5c7bd4bc_mouse_up ? (fl5c7bd4bc_tri_drag = 0; fl5c7bd4bc_tri_up_t = fl5c7bd4bc_gfx_seen;);
+fl5c7bd4bc_gesture_time = time_precise();
+fl5c7bd4bc_edit_entered = 0;
+fl5c7bd4bc_key_ed = fl5c7bd4bc_edit_owner;
 runtime_dim_set(1);
-fl32ba5777_mouse_down && fl32ba5777_edit_owner == 5 && fl32ba5777_show_when7 && !runtime_hit(fl32ba5777_mx, fl32ba5777_my, 116, 267, 55, 24) ? (fl32ba5777_edit_owner = 0; strcpy(#fl32ba5777_edit_buf, ""););
-fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 540, 207, 125, 44) ? RUNTIME_OWNER = 6;
-fl32ba5777_show_when7 && fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 116, 267, 55, 24) ? RUNTIME_OWNER = 5;
-fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 540, 132, 125, 44) ? RUNTIME_OWNER = 4;
-fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 539, 60, 125, 44) ? RUNTIME_OWNER = 3;
-fl32ba5777_show_when4 && fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 329, 113, 96, 96) ? RUNTIME_OWNER = 2;
-fl32ba5777_show_when3 && fl32ba5777_mouse_down && RUNTIME_OWNER == 0 && fl32ba5777_edit_owner == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 95, 101, 96, 96) ? RUNTIME_OWNER = 1;
-fl32ba5777_double_click = fl32ba5777_mouse_down && RUNTIME_OWNER != 0 && RUNTIME_OWNER == fl32ba5777_gesture_last_id && fl32ba5777_gesture_time - fl32ba5777_gesture_last_t < 0.300;
-fl32ba5777_show_when7 && fl32ba5777_double_click && RUNTIME_OWNER == 5 ? (fl32ba5777_edit_owner = 5; strcpy(#fl32ba5777_edit_buf, ""); RUNTIME_OWNER = 0; fl32ba5777_gesture_last_id = 0; fl32ba5777_gesture_last_t = -10; fl32ba5777_edit_entered = 1;);
-fl32ba5777_show_when3 && fl32ba5777_mouse_down && RUNTIME_OWNER == 1 ? (fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_knob_get(1););
-fl32ba5777_show_when7 && fl32ba5777_mouse_down && RUNTIME_OWNER == 5 ? (fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_numbox_get(5););
-fl32ba5777_show_when3 && fl32ba5777_fine_edge && RUNTIME_OWNER == 1 ? (fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_knob_get(1););
-fl32ba5777_show_when7 && fl32ba5777_fine_edge && RUNTIME_OWNER == 5 ? (fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_numbox_get(5););
-runtime_set_drag_throw(fl32ba5777_fine ? 800 : 200);
-fl32ba5777_show_when3 && !fl32ba5777_edit_entered && runtime_knob_mouse(1, RUNTIME_OWNER, fl32ba5777_my, fl32ba5777_drag_anchor_y, fl32ba5777_drag_anchor_v) ? slider2 = runtime_knob_get(1);
-fl32ba5777_show_when4 && !fl32ba5777_edit_entered && runtime_button_mouse(2, RUNTIME_OWNER, fl32ba5777_mouse_down, fl32ba5777_mouse_up, fl32ba5777_mx, fl32ba5777_my, 329, 113, 96, 96) ? slider3 = runtime_button_get(2);
-!fl32ba5777_edit_entered && runtime_button_mouse(3, RUNTIME_OWNER, fl32ba5777_mouse_down, fl32ba5777_mouse_up, fl32ba5777_mx, fl32ba5777_my, 539, 60, 125, 44) ? slider1 = runtime_button_get(3);
-!fl32ba5777_edit_entered && runtime_button_mouse(4, RUNTIME_OWNER, fl32ba5777_mouse_down, fl32ba5777_mouse_up, fl32ba5777_mx, fl32ba5777_my, 540, 132, 125, 44) ? slider1 = runtime_button_get(4);
-fl32ba5777_show_when7 && !fl32ba5777_edit_entered && runtime_numbox_mouse(5, RUNTIME_OWNER, fl32ba5777_my, fl32ba5777_drag_anchor_y, fl32ba5777_drag_anchor_v) ? (runtime_knob_set(1, runtime_numbox_get(5)); slider2 = runtime_knob_get(1););
-!fl32ba5777_edit_entered && runtime_button_mouse(6, RUNTIME_OWNER, fl32ba5777_mouse_down, fl32ba5777_mouse_up, fl32ba5777_mx, fl32ba5777_my, 540, 207, 125, 44) ? slider1 = runtime_button_get(6);
-fl32ba5777_show_when3 && runtime_knob_wheel(1, RUNTIME_OWNER, fl32ba5777_mx, fl32ba5777_my, 95, 101, 96, 96) ? (
+fl5c7bd4bc_mouse_down && fl5c7bd4bc_edit_owner == 5 && fl5c7bd4bc_show_when7 && !runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 116, 267, 55, 24) ? (fl5c7bd4bc_edit_owner = 0; strcpy(#fl5c7bd4bc_edit_buf, ""););
+fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 540, 207, 125, 44) ? RUNTIME_OWNER = 6;
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 116, 267, 55, 24) ? RUNTIME_OWNER = 5;
+fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 540, 132, 125, 44) ? RUNTIME_OWNER = 4;
+fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 539, 60, 125, 44) ? RUNTIME_OWNER = 3;
+fl5c7bd4bc_show_when4 && fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 329, 113, 96, 96) ? RUNTIME_OWNER = 2;
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_edit_owner == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 95, 101, 96, 96) ? RUNTIME_OWNER = 1;
+fl5c7bd4bc_double_click = fl5c7bd4bc_mouse_down && RUNTIME_OWNER != 0 && RUNTIME_OWNER == fl5c7bd4bc_gesture_last_id && fl5c7bd4bc_gesture_time - fl5c7bd4bc_gesture_last_t < 0.300;
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_double_click && RUNTIME_OWNER == 5 ? (fl5c7bd4bc_edit_owner = 5; strcpy(#fl5c7bd4bc_edit_buf, ""); RUNTIME_OWNER = 0; fl5c7bd4bc_gesture_last_id = 0; fl5c7bd4bc_gesture_last_t = -10; fl5c7bd4bc_edit_entered = 1;);
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 1 ? (fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_knob_get(1););
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_mouse_down && RUNTIME_OWNER == 5 ? (fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_numbox_get(5););
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_fine_edge && RUNTIME_OWNER == 1 ? (fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_knob_get(1););
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_fine_edge && RUNTIME_OWNER == 5 ? (fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_numbox_get(5););
+runtime_set_drag_throw(fl5c7bd4bc_fine ? 800 : 200);
+fl5c7bd4bc_show_when3 && !fl5c7bd4bc_edit_entered && runtime_knob_mouse(1, RUNTIME_OWNER, fl5c7bd4bc_my, fl5c7bd4bc_drag_anchor_y, fl5c7bd4bc_drag_anchor_v) ? slider2 = runtime_knob_get(1);
+fl5c7bd4bc_show_when4 && !fl5c7bd4bc_edit_entered && runtime_button_mouse(2, RUNTIME_OWNER, fl5c7bd4bc_mouse_down, fl5c7bd4bc_mouse_up, fl5c7bd4bc_mx, fl5c7bd4bc_my, 329, 113, 96, 96) ? slider3 = runtime_button_get(2);
+!fl5c7bd4bc_edit_entered && runtime_button_mouse(3, RUNTIME_OWNER, fl5c7bd4bc_mouse_down, fl5c7bd4bc_mouse_up, fl5c7bd4bc_mx, fl5c7bd4bc_my, 539, 60, 125, 44) ? slider1 = runtime_button_get(3);
+!fl5c7bd4bc_edit_entered && runtime_button_mouse(4, RUNTIME_OWNER, fl5c7bd4bc_mouse_down, fl5c7bd4bc_mouse_up, fl5c7bd4bc_mx, fl5c7bd4bc_my, 540, 132, 125, 44) ? slider1 = runtime_button_get(4);
+fl5c7bd4bc_show_when7 && !fl5c7bd4bc_edit_entered && runtime_numbox_mouse(5, RUNTIME_OWNER, fl5c7bd4bc_my, fl5c7bd4bc_drag_anchor_y, fl5c7bd4bc_drag_anchor_v) ? (runtime_knob_set(1, runtime_numbox_get(5)); slider2 = runtime_knob_get(1););
+!fl5c7bd4bc_edit_entered && runtime_button_mouse(6, RUNTIME_OWNER, fl5c7bd4bc_mouse_down, fl5c7bd4bc_mouse_up, fl5c7bd4bc_mx, fl5c7bd4bc_my, 540, 207, 125, 44) ? slider1 = runtime_button_get(6);
+fl5c7bd4bc_show_when3 && runtime_knob_wheel(1, RUNTIME_OWNER, fl5c7bd4bc_mx, fl5c7bd4bc_my, 95, 101, 96, 96) ? (
 slider2 = runtime_knob_get(1);
-slider_automate(slider2); fl32ba5777_last_slider2 = slider2;
-fl32ba5777_slider_dirty = 1;
+slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2;
+fl5c7bd4bc_slider_dirty = 1;
 );
-fl32ba5777_reset_id = 0;
-fl32ba5777_show_when7 && fl32ba5777_right_down && RUNTIME_OWNER == 0 && fl32ba5777_reset_id == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 116, 267, 55, 24) ? fl32ba5777_reset_id = 5;
-fl32ba5777_show_when3 && fl32ba5777_right_down && RUNTIME_OWNER == 0 && fl32ba5777_reset_id == 0 && runtime_hit(fl32ba5777_mx, fl32ba5777_my, 95, 101, 96, 96) ? fl32ba5777_reset_id = 1;
-fl32ba5777_reset_trigger = 0;
-fl32ba5777_show_when3 && fl32ba5777_reset_id == 1 ? fl32ba5777_reset_trigger = 1;
-fl32ba5777_show_when3 && fl32ba5777_double_click && RUNTIME_OWNER == 1 ? fl32ba5777_reset_trigger = 2;
-fl32ba5777_show_when3 && runtime_knob_reset_to(1, RUNTIME_OWNER, fl32ba5777_mx, fl32ba5777_my, 95, 101, 96, 96, fl32ba5777_reset_trigger, 0) ? (
+fl5c7bd4bc_reset_id = 0;
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_right_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_reset_id == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 116, 267, 55, 24) ? fl5c7bd4bc_reset_id = 5;
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_right_down && RUNTIME_OWNER == 0 && fl5c7bd4bc_reset_id == 0 && runtime_hit(fl5c7bd4bc_mx, fl5c7bd4bc_my, 95, 101, 96, 96) ? fl5c7bd4bc_reset_id = 1;
+fl5c7bd4bc_reset_trigger = 0;
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_reset_id == 1 ? fl5c7bd4bc_reset_trigger = 1;
+fl5c7bd4bc_show_when3 && fl5c7bd4bc_double_click && RUNTIME_OWNER == 1 ? fl5c7bd4bc_reset_trigger = 2;
+fl5c7bd4bc_show_when3 && runtime_knob_reset_to(1, RUNTIME_OWNER, fl5c7bd4bc_mx, fl5c7bd4bc_my, 95, 101, 96, 96, fl5c7bd4bc_reset_trigger, 0) ? (
 slider2 = runtime_knob_get(1);
-slider_automate(slider2); fl32ba5777_last_slider2 = slider2;
-fl32ba5777_slider_dirty = 1;
-fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_knob_get(1);
+slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2;
+fl5c7bd4bc_slider_dirty = 1;
+fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_knob_get(1);
 );
-fl32ba5777_reset_trigger = 0;
-fl32ba5777_show_when7 && fl32ba5777_reset_id == 5 ? fl32ba5777_reset_trigger = 1;
-fl32ba5777_show_when7 && runtime_numbox_reset_to(5, RUNTIME_OWNER, fl32ba5777_mx, fl32ba5777_my, 116, 267, 55, 24, fl32ba5777_reset_trigger, 0) ? (
+fl5c7bd4bc_reset_trigger = 0;
+fl5c7bd4bc_show_when7 && fl5c7bd4bc_reset_id == 5 ? fl5c7bd4bc_reset_trigger = 1;
+fl5c7bd4bc_show_when7 && runtime_numbox_reset_to(5, RUNTIME_OWNER, fl5c7bd4bc_mx, fl5c7bd4bc_my, 116, 267, 55, 24, fl5c7bd4bc_reset_trigger, 0) ? (
 runtime_knob_set(1, runtime_numbox_get(5));
 slider2 = runtime_knob_get(1);
-slider_automate(slider2); fl32ba5777_last_slider2 = slider2;
-fl32ba5777_slider_dirty = 1;
-fl32ba5777_drag_anchor_y = fl32ba5777_my; fl32ba5777_drag_anchor_v = runtime_numbox_get(5);
+slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2;
+fl5c7bd4bc_slider_dirty = 1;
+fl5c7bd4bc_drag_anchor_y = fl5c7bd4bc_my; fl5c7bd4bc_drag_anchor_v = runtime_numbox_get(5);
 );
-fl32ba5777_key_ed == 0 ? (
-while ((fl32ba5777_key_c = gfx_getchar()) > 0) (
+fl5c7bd4bc_key_ed == 0 ? (
+while ((fl5c7bd4bc_key_c = gfx_getchar()) > 0) (
 (RUNTIME_OWNER == 0 && (mouse_cap & 52) == 0) ? (
-(fl32ba5777_show_when3 && (fl32ba5777_key_c == 30064 || fl32ba5777_key_c == 28789 || fl32ba5777_key_c == 538996853)) ? (
-fl32ba5777_key_v = max(0, min(50, runtime_knob_get(1) + 1));
-fl32ba5777_key_v != runtime_knob_get(1) ? (
-runtime_knob_set(1, fl32ba5777_key_v);
-slider2 = fl32ba5777_key_v;
-slider2 != fl32ba5777_last_slider2 ? (slider_automate(slider2); fl32ba5777_last_slider2 = slider2; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_show_when3 && (fl5c7bd4bc_key_c == 30064 || fl5c7bd4bc_key_c == 28789 || fl5c7bd4bc_key_c == 538996853)) ? (
+fl5c7bd4bc_key_v = max(0, min(50, runtime_knob_get(1) + 1));
+fl5c7bd4bc_key_v != runtime_knob_get(1) ? (
+runtime_knob_set(1, fl5c7bd4bc_key_v);
+slider2 = fl5c7bd4bc_key_v;
+slider2 != fl5c7bd4bc_last_slider2 ? (slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_show_when3 && (fl32ba5777_key_c == 1685026670 || fl32ba5777_key_c == 1853321060)) ? (
-fl32ba5777_key_v = max(0, min(50, runtime_knob_get(1) - 1));
-fl32ba5777_key_v != runtime_knob_get(1) ? (
-runtime_knob_set(1, fl32ba5777_key_v);
-slider2 = fl32ba5777_key_v;
-slider2 != fl32ba5777_last_slider2 ? (slider_automate(slider2); fl32ba5777_last_slider2 = slider2; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_show_when3 && (fl5c7bd4bc_key_c == 1685026670 || fl5c7bd4bc_key_c == 1853321060)) ? (
+fl5c7bd4bc_key_v = max(0, min(50, runtime_knob_get(1) - 1));
+fl5c7bd4bc_key_v != runtime_knob_get(1) ? (
+runtime_knob_set(1, fl5c7bd4bc_key_v);
+slider2 = fl5c7bd4bc_key_v;
+slider2 != fl5c7bd4bc_last_slider2 ? (slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_show_when3 && (fl32ba5777_key_c == 8 || fl32ba5777_key_c == 127)) ? (
-fl32ba5777_key_v = 0;
-fl32ba5777_key_v != runtime_knob_get(1) ? (
-runtime_knob_set(1, fl32ba5777_key_v);
-slider2 = fl32ba5777_key_v;
-slider2 != fl32ba5777_last_slider2 ? (slider_automate(slider2); fl32ba5777_last_slider2 = slider2; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_show_when3 && (fl5c7bd4bc_key_c == 8 || fl5c7bd4bc_key_c == 127)) ? (
+fl5c7bd4bc_key_v = 0;
+fl5c7bd4bc_key_v != runtime_knob_get(1) ? (
+runtime_knob_set(1, fl5c7bd4bc_key_v);
+slider2 = fl5c7bd4bc_key_v;
+slider2 != fl5c7bd4bc_last_slider2 ? (slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_show_when4 && (fl32ba5777_key_c == 48)) ? (
-fl32ba5777_key_v = runtime_button_get(2) >= (0 + 1) / 2 ? 0 : 1;
-fl32ba5777_key_v != runtime_button_get(2) ? (
-runtime_button_set(2, fl32ba5777_key_v);
-slider3 = fl32ba5777_key_v;
-slider3 != fl32ba5777_last_slider3 ? (slider_automate(slider3); fl32ba5777_last_slider3 = slider3; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_show_when4 && (fl5c7bd4bc_key_c == 48)) ? (
+fl5c7bd4bc_key_v = runtime_button_get(2) >= (0 + 1) / 2 ? 0 : 1;
+fl5c7bd4bc_key_v != runtime_button_get(2) ? (
+runtime_button_set(2, fl5c7bd4bc_key_v);
+slider3 = fl5c7bd4bc_key_v;
+slider3 != fl5c7bd4bc_last_slider3 ? (slider_automate(slider3); fl5c7bd4bc_last_slider3 = slider3; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_key_c == 51) ? (
-fl32ba5777_key_v = 0;
-fl32ba5777_key_v != runtime_button_get(3) ? (
-runtime_button_set(3, fl32ba5777_key_v);
-slider1 = fl32ba5777_key_v;
-slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_key_c == 51) ? (
+fl5c7bd4bc_key_v = 0;
+fl5c7bd4bc_key_v != runtime_button_get(3) ? (
+runtime_button_set(3, fl5c7bd4bc_key_v);
+slider1 = fl5c7bd4bc_key_v;
+slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_key_c == 50) ? (
-fl32ba5777_key_v = 1;
-fl32ba5777_key_v != runtime_button_get(4) ? (
-runtime_button_set(4, fl32ba5777_key_v);
-slider1 = fl32ba5777_key_v;
-slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_key_c == 50) ? (
+fl5c7bd4bc_key_v = 1;
+fl5c7bd4bc_key_v != runtime_button_get(4) ? (
+runtime_button_set(4, fl5c7bd4bc_key_v);
+slider1 = fl5c7bd4bc_key_v;
+slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_key_c == 49) ? (
-fl32ba5777_key_v = 2;
-fl32ba5777_key_v != runtime_button_get(6) ? (
-runtime_button_set(6, fl32ba5777_key_v);
-slider1 = fl32ba5777_key_v;
-slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
+(fl5c7bd4bc_key_c == 49) ? (
+fl5c7bd4bc_key_v = 2;
+fl5c7bd4bc_key_v != runtime_button_get(6) ? (
+runtime_button_set(6, fl5c7bd4bc_key_v);
+slider1 = fl5c7bd4bc_key_v;
+slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
 );
 );
-(fl32ba5777_key_c == 61) ? (fl32ba5777_tri_scale = max(0.5, min(3, floor((runtime_scale + 0.1) * 100 + 0.5) / 100)); runtime_set_scale(fl32ba5777_tri_scale););
-(fl32ba5777_key_c == 45) ? (fl32ba5777_tri_scale = max(0.5, min(3, floor((runtime_scale - 0.1) * 100 + 0.5) / 100)); runtime_set_scale(fl32ba5777_tri_scale););
-(fl32ba5777_key_c == 92) ? (fl32ba5777_tri_scale = 1; runtime_set_scale(1); fl32ba5777_tri_drag = 0; fl32ba5777_tri_up_t = 0;);
+(fl5c7bd4bc_key_c == 61) ? (fl5c7bd4bc_tri_scale = max(0.5, min(3, floor((runtime_scale + 0.1) * 100 + 0.5) / 100)); runtime_set_scale(fl5c7bd4bc_tri_scale););
+(fl5c7bd4bc_key_c == 45) ? (fl5c7bd4bc_tri_scale = max(0.5, min(3, floor((runtime_scale - 0.1) * 100 + 0.5) / 100)); runtime_set_scale(fl5c7bd4bc_tri_scale););
+(fl5c7bd4bc_key_c == 92) ? (fl5c7bd4bc_tri_scale = 1; runtime_set_scale(1); fl5c7bd4bc_tri_drag = 0; fl5c7bd4bc_tri_up_t = 0;);
 );
 );
 );
 runtime_button_set(3, slider1);
 runtime_button_set(4, slider1);
 runtime_button_set(6, slider1);
-RUNTIME_OWNER == 1 && slider2 != fl32ba5777_last_slider2 ? (slider_automate(slider2); fl32ba5777_last_slider2 = slider2; fl32ba5777_slider_dirty = 1;);
-RUNTIME_OWNER == 2 && slider3 != fl32ba5777_last_slider3 ? (slider_automate(slider3); fl32ba5777_last_slider3 = slider3; fl32ba5777_slider_dirty = 1;);
-RUNTIME_OWNER == 3 && slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
-RUNTIME_OWNER == 4 && slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
-RUNTIME_OWNER == 5 && slider2 != fl32ba5777_last_slider2 ? (slider_automate(slider2); fl32ba5777_last_slider2 = slider2; fl32ba5777_slider_dirty = 1;);
-RUNTIME_OWNER == 6 && slider1 != fl32ba5777_last_slider1 ? (slider_automate(slider1); fl32ba5777_last_slider1 = slider1; fl32ba5777_slider_dirty = 1;);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 1 ? sliderchange(-1);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 2 ? sliderchange(-1);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 3 ? sliderchange(-1);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 4 ? sliderchange(-1);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 5 ? sliderchange(-1);
-fl32ba5777_mouse_up && RUNTIME_OWNER == 6 ? sliderchange(-1);
-fl32ba5777_mouse_up ? (fl32ba5777_gesture_last_id = RUNTIME_OWNER; fl32ba5777_gesture_last_t = fl32ba5777_gesture_time;);
-fl32ba5777_mouse_up ? RUNTIME_OWNER = 0;
+RUNTIME_OWNER == 1 && slider2 != fl5c7bd4bc_last_slider2 ? (slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2; fl5c7bd4bc_slider_dirty = 1;);
+RUNTIME_OWNER == 2 && slider3 != fl5c7bd4bc_last_slider3 ? (slider_automate(slider3); fl5c7bd4bc_last_slider3 = slider3; fl5c7bd4bc_slider_dirty = 1;);
+RUNTIME_OWNER == 3 && slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
+RUNTIME_OWNER == 4 && slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
+RUNTIME_OWNER == 5 && slider2 != fl5c7bd4bc_last_slider2 ? (slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2; fl5c7bd4bc_slider_dirty = 1;);
+RUNTIME_OWNER == 6 && slider1 != fl5c7bd4bc_last_slider1 ? (slider_automate(slider1); fl5c7bd4bc_last_slider1 = slider1; fl5c7bd4bc_slider_dirty = 1;);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 1 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 2 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 3 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 4 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 5 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up && RUNTIME_OWNER == 6 ? sliderchange(-1);
+fl5c7bd4bc_mouse_up ? (fl5c7bd4bc_gesture_last_id = RUNTIME_OWNER; fl5c7bd4bc_gesture_last_t = fl5c7bd4bc_gesture_time;);
+fl5c7bd4bc_mouse_up ? RUNTIME_OWNER = 0;
 runtime_numbox_set(5, runtime_knob_get(1));
-fl32ba5777_edit_owner ? (
-  fl32ba5777_edit_key = gfx_getchar();
-  while (fl32ba5777_edit_key > 0) (
-    fl32ba5777_edit_owner ? (
-      fl32ba5777_edit_key == 13 ? (
-        edit_has_digit_private(#fl32ba5777_edit_buf) ? (
-          fl32ba5777_edit_owner == 5 ? (
-            fl32ba5777_edit_v0 = runtime_numbox_get(5);
-            runtime_numbox_set(5, edit_parse_private(#fl32ba5777_edit_buf));
-            fl32ba5777_edit_v1 = runtime_numbox_get(5);
-            fl32ba5777_edit_v1 != fl32ba5777_edit_v0 ? (
+fl5c7bd4bc_edit_owner ? (
+  fl5c7bd4bc_edit_key = gfx_getchar();
+  while (fl5c7bd4bc_edit_key > 0) (
+    fl5c7bd4bc_edit_owner ? (
+      fl5c7bd4bc_edit_key == 13 ? (
+        edit_has_digit_private(#fl5c7bd4bc_edit_buf) ? (
+          fl5c7bd4bc_edit_owner == 5 ? (
+            fl5c7bd4bc_edit_v0 = runtime_numbox_get(5);
+            runtime_numbox_set(5, edit_parse_private(#fl5c7bd4bc_edit_buf));
+            fl5c7bd4bc_edit_v1 = runtime_numbox_get(5);
+            fl5c7bd4bc_edit_v1 != fl5c7bd4bc_edit_v0 ? (
               runtime_knob_set(1, runtime_numbox_get(5));
               slider2 = runtime_knob_get(1);
-              slider_automate(slider2); fl32ba5777_last_slider2 = slider2;
-              fl32ba5777_slider_dirty = 1;
+              slider_automate(slider2); fl5c7bd4bc_last_slider2 = slider2;
+              fl5c7bd4bc_slider_dirty = 1;
             );
           );
           sliderchange(-1);
         );
-        fl32ba5777_edit_owner = 0;
-        strcpy(#fl32ba5777_edit_buf, "");
-      ) : fl32ba5777_edit_key == 27 ? (
-        fl32ba5777_edit_owner = 0;
-        strcpy(#fl32ba5777_edit_buf, "");
-      ) : ((fl32ba5777_edit_key >= 48 && fl32ba5777_edit_key <= 57) || fl32ba5777_edit_key == 45 || fl32ba5777_edit_key == 46) ? (
-        sprintf(#fl32ba5777_edit_char, "%c", fl32ba5777_edit_key);
-        strcat(#fl32ba5777_edit_buf, #fl32ba5777_edit_char);
+        fl5c7bd4bc_edit_owner = 0;
+        strcpy(#fl5c7bd4bc_edit_buf, "");
+      ) : fl5c7bd4bc_edit_key == 27 ? (
+        fl5c7bd4bc_edit_owner = 0;
+        strcpy(#fl5c7bd4bc_edit_buf, "");
+      ) : ((fl5c7bd4bc_edit_key >= 48 && fl5c7bd4bc_edit_key <= 57) || fl5c7bd4bc_edit_key == 45 || fl5c7bd4bc_edit_key == 46) ? (
+        sprintf(#fl5c7bd4bc_edit_char, "%c", fl5c7bd4bc_edit_key);
+        strcat(#fl5c7bd4bc_edit_buf, #fl5c7bd4bc_edit_char);
       );
     );
-    fl32ba5777_edit_key = gfx_getchar();
+    fl5c7bd4bc_edit_key = gfx_getchar();
   );
 );
 // static frame cache
-fl32ba5777_frame_saved_r = gfx_r;
-fl32ba5777_frame_saved_g = gfx_g;
-fl32ba5777_frame_saved_b = gfx_b;
-fl32ba5777_frame_saved_a = gfx_a;
-fl32ba5777_frame_saved_a2 = gfx_a2;
-fl32ba5777_frame_saved_dest = gfx_dest;
-fl32ba5777_frame_saved_mode = gfx_mode;
-fl32ba5777_frame_saved_x = gfx_x;
-fl32ba5777_frame_saved_y = gfx_y;
-fl32ba5777_frame_saved_font = gfx_getfont();
-fl32ba5777_frame_ok == 0 || gfx_w != fl32ba5777_frame_w || gfx_h != fl32ba5777_frame_h || runtime_scale != fl32ba5777_frame_scale || runtime_dim != fl32ba5777_frame_dim ? (
-fl32ba5777_frame_ok = 0;
-fl32ba5777_frame_dest = -1;
+fl5c7bd4bc_frame_saved_r = gfx_r;
+fl5c7bd4bc_frame_saved_g = gfx_g;
+fl5c7bd4bc_frame_saved_b = gfx_b;
+fl5c7bd4bc_frame_saved_a = gfx_a;
+fl5c7bd4bc_frame_saved_a2 = gfx_a2;
+fl5c7bd4bc_frame_saved_dest = gfx_dest;
+fl5c7bd4bc_frame_saved_mode = gfx_mode;
+fl5c7bd4bc_frame_saved_x = gfx_x;
+fl5c7bd4bc_frame_saved_y = gfx_y;
+fl5c7bd4bc_frame_saved_font = gfx_getfont();
+fl5c7bd4bc_frame_ok == 0 || gfx_w != fl5c7bd4bc_frame_w || gfx_h != fl5c7bd4bc_frame_h || runtime_scale != fl5c7bd4bc_frame_scale || runtime_dim != fl5c7bd4bc_frame_dim ? (
+fl5c7bd4bc_frame_ok = 0;
+fl5c7bd4bc_frame_dest = -1;
 gfx_w >= 1 && gfx_h >= 1 ? (
 gfx_setimgdim(126, gfx_w, gfx_h);
-gfx_getimgdim(126, fl32ba5777_frame_img_w, fl32ba5777_frame_img_h);
-fl32ba5777_frame_img_w == gfx_w && fl32ba5777_frame_img_h == gfx_h ? (
-fl32ba5777_frame_dest = 126;
+gfx_getimgdim(126, fl5c7bd4bc_frame_img_w, fl5c7bd4bc_frame_img_h);
+fl5c7bd4bc_frame_img_w == gfx_w && fl5c7bd4bc_frame_img_h == gfx_h ? (
+fl5c7bd4bc_frame_dest = 126;
 gfx_dest = 126;
 gfx_mode = 0;
 gfx_r = 0; gfx_g = 0; gfx_b = 0; gfx_a = 1; gfx_a2 = 1;
 gfx_muladdrect(0, 0, gfx_w, gfx_h, 0, 0, 0, 0, 0, 0, 0, 0);
-gfx_dest = fl32ba5777_frame_dest;
+gfx_dest = fl5c7bd4bc_frame_dest;
 runtime_faceplate_draw_literal(0, 0, 734, 386, 0, 0.078431, 0.090196, 0.109804, 1, 0.027451, 0.031373, 0.039216, 1);
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 0, 0, 734, 386, ceil(8 * runtime_scale)) ? (
 while (runtime_clip_row()) (
 while (runtime_clip_col()) (
-runtime_clip_tile_begin(fl32ba5777_frame_dest);
+runtime_clip_tile_begin(fl5c7bd4bc_frame_dest);
 runtime_faceplate_draw_literal(0, 0, 734, 386, 0, 0.078431, 0.090196, 0.109804, 1, 0.027451, 0.031373, 0.039216, 1);
-runtime_clip_tile_end(fl32ba5777_frame_dest);
+runtime_clip_tile_end(fl5c7bd4bc_frame_dest);
 );
 );
 );
 runtime_clip_restore();
 // end ordinary parent paint
 runtime_skirt_draw_literal(1, 0, 0, 734, 386, 0, 1, 3, 4, 6, 0.5, 0.5, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1);
-fl32ba5777_frame_dest = -1;
-fl32ba5777_frame_w = gfx_w;
-fl32ba5777_frame_h = gfx_h;
-fl32ba5777_frame_scale = runtime_scale;
-fl32ba5777_frame_dim = runtime_dim;
-fl32ba5777_frame_ok = 1;
+fl5c7bd4bc_frame_dest = -1;
+fl5c7bd4bc_frame_w = gfx_w;
+fl5c7bd4bc_frame_h = gfx_h;
+fl5c7bd4bc_frame_scale = runtime_scale;
+fl5c7bd4bc_frame_dim = runtime_dim;
+fl5c7bd4bc_frame_ok = 1;
 ) : (
-fl32ba5777_frame_dest = -1;
-fl32ba5777_frame_ok = 0;
+fl5c7bd4bc_frame_dest = -1;
+fl5c7bd4bc_frame_ok = 0;
 );
 ) : (
-fl32ba5777_frame_dest = -1;
-fl32ba5777_frame_ok = 0;
+fl5c7bd4bc_frame_dest = -1;
+fl5c7bd4bc_frame_ok = 0;
 );
 );
-fl32ba5777_frame_ok ? (
+fl5c7bd4bc_frame_ok ? (
 gfx_dest = -1;
 runtime_ox = 0;
 runtime_oy = 0;
@@ -2909,17 +2909,17 @@ gfx_a = 1;
 gfx_a2 = 1;
 gfx_blit(126, 1, 0, 0, 0, gfx_w, gfx_h, 0, 0, gfx_w, gfx_h);
 ) : (
-fl32ba5777_frame_dest = -1;
-gfx_dest = fl32ba5777_frame_dest;
+fl5c7bd4bc_frame_dest = -1;
+gfx_dest = fl5c7bd4bc_frame_dest;
 runtime_faceplate_draw_literal(0, 0, 734, 386, 0, 0.078431, 0.090196, 0.109804, 1, 0.027451, 0.031373, 0.039216, 1);
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 0, 0, 734, 386, ceil(8 * runtime_scale)) ? (
 while (runtime_clip_row()) (
 while (runtime_clip_col()) (
-runtime_clip_tile_begin(fl32ba5777_frame_dest);
+runtime_clip_tile_begin(fl5c7bd4bc_frame_dest);
 runtime_faceplate_draw_literal(0, 0, 734, 386, 0, 0.078431, 0.090196, 0.109804, 1, 0.027451, 0.031373, 0.039216, 1);
-runtime_clip_tile_end(fl32ba5777_frame_dest);
+runtime_clip_tile_end(fl5c7bd4bc_frame_dest);
 );
 );
 );
@@ -2927,19 +2927,19 @@ runtime_clip_restore();
 // end ordinary parent paint
 runtime_skirt_draw_literal(1, 0, 0, 734, 386, 0, 1, 3, 4, 6, 0.5, 0.5, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1);
 );
-gfx_r = fl32ba5777_frame_saved_r;
-gfx_g = fl32ba5777_frame_saved_g;
-gfx_b = fl32ba5777_frame_saved_b;
-gfx_a = fl32ba5777_frame_saved_a;
-gfx_a2 = fl32ba5777_frame_saved_a2;
-gfx_dest = fl32ba5777_frame_saved_dest;
-gfx_mode = fl32ba5777_frame_saved_mode;
-gfx_x = fl32ba5777_frame_saved_x;
-gfx_y = fl32ba5777_frame_saved_y;
-gfx_setfont(fl32ba5777_frame_saved_font);
-fl32ba5777_read_set1 ? (fl32ba5777_read_ok1 = 1);
-fl32ba5777_read_set1 = 0;
-fl32ba5777_show_when3 ? (
+gfx_r = fl5c7bd4bc_frame_saved_r;
+gfx_g = fl5c7bd4bc_frame_saved_g;
+gfx_b = fl5c7bd4bc_frame_saved_b;
+gfx_a = fl5c7bd4bc_frame_saved_a;
+gfx_a2 = fl5c7bd4bc_frame_saved_a2;
+gfx_dest = fl5c7bd4bc_frame_saved_dest;
+gfx_mode = fl5c7bd4bc_frame_saved_mode;
+gfx_x = fl5c7bd4bc_frame_saved_x;
+gfx_y = fl5c7bd4bc_frame_saved_y;
+gfx_setfont(fl5c7bd4bc_frame_saved_font);
+fl5c7bd4bc_read_set1 ? (fl5c7bd4bc_read_ok1 = 1);
+fl5c7bd4bc_read_set1 = 0;
+fl5c7bd4bc_show_when3 ? (
 runtime_skirt_draw_literal(3, 95, 101, 96, 96, 0, 1, 30, 0, 0, 0.4, 0.4, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1);
 // ordinary parent paint
 runtime_clip_save();
@@ -2948,8 +2948,8 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_knob_colors_literal(0.588235, 0.6, 0.568627, 1, 0.588235, 0.6, 0.568627, 1, 0.54902, 0.580392, 0.619608, 1, 0.54902, 0.580392, 0.619608, 1, 0.078431, 0.090196, 0.109804, 1, 0.219608, 0.254902, 0.309804, 0.152941, 0.027451, 0.031373, 0.039216, 1, 0.027451, 0.031373, 0.039216, 1, 0, 0);
-strcpy(#fl32ba5777_value_str, "");
-runtime_knob_draw_literal(95, 101, 96, 96, 4, 4, 20, 26, (30 + min(max((runtime_knob_get(1) - 0) / (50 - 0), 0), 1) * 36) / 48 - ((30 + min(max((runtime_knob_get(1) - 0) / (50 - 0), 0), 1) * 36) >= 48), RUNTIME_OWNER == 1 || (RUNTIME_OWNER == 0 && runtime_hit(fl32ba5777_mx - runtime_ox, fl32ba5777_my - runtime_oy, 95, 101, 96, 96)), #fl32ba5777_value_str, 0.588235, 0.6, 0.568627, 1, 0.588235, 0.6, 0.568627, 1, 0.980392, 1, 0.945098, 1, 3, 2, 0, 1, 0, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1);
+strcpy(#fl5c7bd4bc_value_str, "");
+runtime_knob_draw_literal(95, 101, 96, 96, 4, 4, 20, 26, (30 + min(max((runtime_knob_get(1) - 0) / (50 - 0), 0), 1) * 36) / 48 - ((30 + min(max((runtime_knob_get(1) - 0) / (50 - 0), 0), 1) * 36) >= 48), RUNTIME_OWNER == 1 || (RUNTIME_OWNER == 0 && runtime_hit(fl5c7bd4bc_mx - runtime_ox, fl5c7bd4bc_my - runtime_oy, 95, 101, 96, 96)), #fl5c7bd4bc_value_str, 0.588235, 0.6, 0.568627, 1, 0.588235, 0.6, 0.568627, 1, 0.980392, 1, 0.945098, 1, 3, 2, 0, 1, 0, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1);
 runtime_clip_tile_end(-1);
 );
 );
@@ -2957,7 +2957,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when4 ? (
+fl5c7bd4bc_show_when4 ? (
 runtime_skirt_draw_literal(2, 329, 113, 96, 96, 0, 1, 15, 1, 10, 0.4, 0.4, 0.364706, 0.419608, 0.509804, 1, 0.219608, 0.254902, 0.309804, 1, 0.078431, 0.090196, 0.109804, 1, 0.078431, 0.090196, 0.109804, 1);
 // ordinary parent paint
 runtime_clip_save();
@@ -2966,7 +2966,7 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_button_colors_literal(0.392157, 0.4, 0.380392, 1, 0.65098, 0.176471, 0.003922, 1, 0.392157, 0.4, 0.380392, 1, 0.392157, 0.4, 0.380392, 1, 0.65098, 0.176471, 0.003922, 1, 0.65098, 0.176471, 0.003922, 1);
-runtime_button_draw_literal(329, 113, 96, 96, 10, 0, 26, runtime_button_state(2, RUNTIME_OWNER, fl32ba5777_mx - runtime_ox, fl32ba5777_my - runtime_oy, 329, 113, 96, 96), runtime_button_get(2) >= (0 + 1) / 2, (runtime_button_get(2) >= (0 + 1) / 2 ? "OFF" : "ON"), 0.392157, 0.4, 0.380392, 1, 0.65098, 0.176471, 0.003922, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0, 1.3);
+runtime_button_draw_literal(329, 113, 96, 96, 10, 0, 26, runtime_button_state(2, RUNTIME_OWNER, fl5c7bd4bc_mx - runtime_ox, fl5c7bd4bc_my - runtime_oy, 329, 113, 96, 96), runtime_button_get(2) >= (0 + 1) / 2, (runtime_button_get(2) >= (0 + 1) / 2 ? "OFF" : "ON"), 0.392157, 0.4, 0.380392, 1, 0.65098, 0.176471, 0.003922, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.980392, 1, 0.945098, 1, 0.980392, 1, 0.945098, 1, 0, 1.3);
 runtime_clip_tile_end(-1);
 );
 );
@@ -2982,7 +2982,7 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_button_colors_literal(0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.384314, 0.384314, 0.384314, 1, 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.784314, 0.8, 0.756863, 1);
-runtime_button_draw_literal(539, 60, 125, 44, 4, 0, 21, runtime_button_state(3, RUNTIME_OWNER, fl32ba5777_mx - runtime_ox, fl32ba5777_my - runtime_oy, 539, 60, 125, 44), runtime_button_get(3) == 0, (runtime_button_get(3) == 0 ? "Channel" : "Channel"), 0.384314, 0.384314, 0.384314, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
+runtime_button_draw_literal(539, 60, 125, 44, 4, 0, 21, runtime_button_state(3, RUNTIME_OWNER, fl5c7bd4bc_mx - runtime_ox, fl5c7bd4bc_my - runtime_oy, 539, 60, 125, 44), runtime_button_get(3) == 0, (runtime_button_get(3) == 0 ? "Channel" : "Channel"), 0.384314, 0.384314, 0.384314, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
 runtime_clip_tile_end(-1);
 );
 );
@@ -2997,14 +2997,14 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_button_colors_literal(0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.392157, 0.4, 0.380392, 1, 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.784314, 0.8, 0.756863, 1);
-runtime_button_draw_literal(540, 132, 125, 44, 4, 0, 21, runtime_button_state(4, RUNTIME_OWNER, fl32ba5777_mx - runtime_ox, fl32ba5777_my - runtime_oy, 540, 132, 125, 44), runtime_button_get(4) == 1, (runtime_button_get(4) == 1 ? "Bus" : "Bus"), 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
+runtime_button_draw_literal(540, 132, 125, 44, 4, 0, 21, runtime_button_state(4, RUNTIME_OWNER, fl5c7bd4bc_mx - runtime_ox, fl5c7bd4bc_my - runtime_oy, 540, 132, 125, 44), runtime_button_get(4) == 1, (runtime_button_get(4) == 1 ? "Bus" : "Bus"), 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
 runtime_clip_tile_end(-1);
 );
 );
 );
 runtime_clip_restore();
 // end ordinary parent paint
-fl32ba5777_show_when7 ? (
+fl5c7bd4bc_show_when7 ? (
 runtime_skirt_draw_literal(5, 116, 267, 55, 24, 0, 0, 3, 0, 4, 0.4, 0.4, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1);
 // ordinary parent paint
 runtime_clip_save();
@@ -3012,8 +3012,8 @@ runtime_clip_rect(0, 0, 734, 386, 116, 267, 55, 24, ceil(8 * runtime_scale)) ? (
 while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
-fl32ba5777_edit_owner == 5 ? strcpy(#fl32ba5777_value_str, #fl32ba5777_edit_buf) : runtime_numbox_format_text(5, #fl32ba5777_value_str, -1, 1, "", "");
-runtime_numbox_draw_literal(116, 267, 55, 24, 4, 2, 26, fl32ba5777_edit_owner == 5, #fl32ba5777_value_str, 0.160784, 0.168627, 0.188235, 1, 0.286275, 0.301961, 0.341176, 1, 0.784314, 0.8, 0.760784, 1, 0.980392, 0.988235, 1, 1, 0.94902, 0.360784, 0.329412, 1, 0.784314, 0.8, 0.760784, 1, 0.784314, 0.8, 0.760784, 1);
+fl5c7bd4bc_edit_owner == 5 ? strcpy(#fl5c7bd4bc_value_str, #fl5c7bd4bc_edit_buf) : runtime_numbox_format_text(5, #fl5c7bd4bc_value_str, -1, 1, "", "");
+runtime_numbox_draw_literal(116, 267, 55, 24, 4, 2, 26, fl5c7bd4bc_edit_owner == 5, #fl5c7bd4bc_value_str, 0.160784, 0.168627, 0.188235, 1, 0.286275, 0.301961, 0.341176, 1, 0.784314, 0.8, 0.760784, 1, 0.980392, 0.988235, 1, 1, 0.94902, 0.360784, 0.329412, 1, 0.784314, 0.8, 0.760784, 1, 0.784314, 0.8, 0.760784, 1);
 runtime_clip_tile_end(-1);
 );
 );
@@ -3029,14 +3029,14 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_button_colors_literal(0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.392157, 0.4, 0.380392, 1, 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.784314, 0.8, 0.756863, 1);
-runtime_button_draw_literal(540, 207, 125, 44, 4, 0, 21, runtime_button_state(6, RUNTIME_OWNER, fl32ba5777_mx - runtime_ox, fl32ba5777_my - runtime_oy, 540, 207, 125, 44), runtime_button_get(6) == 2, (runtime_button_get(6) == 2 ? "Master" : "Master"), 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
+runtime_button_draw_literal(540, 207, 125, 44, 4, 0, 21, runtime_button_state(6, RUNTIME_OWNER, fl5c7bd4bc_mx - runtime_ox, fl5c7bd4bc_my - runtime_oy, 540, 207, 125, 44), runtime_button_get(6) == 2, (runtime_button_get(6) == 2 ? "Master" : "Master"), 0.392157, 0.4, 0.380392, 1, 0.784314, 0.8, 0.756863, 1, 0.94902, 0.360784, 0.329412, 1, 1, 0.486275, 0.443137, 1, 0.54902, 0.564706, 0.588235, 1, 0.117647, 0.117647, 0.117647, 1, 0, 1.3);
 runtime_clip_tile_end(-1);
 );
 );
 );
 runtime_clip_restore();
 // end ordinary parent paint
-fl32ba5777_show_when9 ? (
+fl5c7bd4bc_show_when9 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 76, 322, 133, 20, ceil(8 * runtime_scale)) ? (
@@ -3051,7 +3051,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when10 ? (
+fl5c7bd4bc_show_when10 ? (
 runtime_skirt_draw_literal(6, 281, 333, 383, 3, 0, 0, 3, 0, 0, 0.4, 0.4, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1);
 // ordinary parent paint
 runtime_clip_save();
@@ -3060,7 +3060,7 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_meter_track_draw_literal(281, 333, 383, 3, 0.2, 0.2, 0.2, 1);
-runtime_meter_draw_from_literal(281, 333, 383, 3, fl32ba5777_read_ok1 && fl32ba5777_read_hi1 > 0 ? 20 * log10(fl32ba5777_read_hi1) : -1000000, -95, -40, 1, 0, 0, -83, 0, 0, 0, 0.6, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1);
+runtime_meter_draw_from_literal(281, 333, 383, 3, fl5c7bd4bc_read_ok1 && fl5c7bd4bc_read_hi1 > 0 ? 20 * log10(fl5c7bd4bc_read_hi1) : -1000000, -95, -40, 1, 0, 0, -83, 0, 0, 0, 0.6, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1);
 runtime_clip_tile_end(-1);
 );
 );
@@ -3068,7 +3068,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when11 ? (
+fl5c7bd4bc_show_when11 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 292, 24, 120, 20, ceil(8 * runtime_scale)) ? (
@@ -3084,7 +3084,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when12 ? (
+fl5c7bd4bc_show_when12 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 321, 296, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3099,7 +3099,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when13 ? (
+fl5c7bd4bc_show_when13 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 262, 296, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3114,7 +3114,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when14 ? (
+fl5c7bd4bc_show_when14 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 390, 297, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3129,7 +3129,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when15 ? (
+fl5c7bd4bc_show_when15 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 456, 298, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3144,7 +3144,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when16 ? (
+fl5c7bd4bc_show_when16 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 522, 299, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3159,7 +3159,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when17 ? (
+fl5c7bd4bc_show_when17 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 591, 300, 38, 20, ceil(8 * runtime_scale)) ? (
@@ -3174,7 +3174,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when18 ? (
+fl5c7bd4bc_show_when18 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 58, 216, 22, 33, ceil(8 * runtime_scale)) ? (
@@ -3189,7 +3189,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when19 ? (
+fl5c7bd4bc_show_when19 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 204, 216, 22, 33, ceil(8 * runtime_scale)) ? (
@@ -3204,7 +3204,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when20 ? (
+fl5c7bd4bc_show_when20 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 424, 211, 22, 33, ceil(8 * runtime_scale)) ? (
@@ -3258,7 +3258,7 @@ runtime_clip_tile_end(-1);
 );
 runtime_clip_restore();
 // end ordinary parent paint
-fl32ba5777_show_when24 ? (
+fl5c7bd4bc_show_when24 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 102, 18, 62, 33, ceil(8 * runtime_scale)) ? (
@@ -3273,7 +3273,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when25 ? (
+fl5c7bd4bc_show_when25 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 230, 349, 147, 20, ceil(8 * runtime_scale)) ? (
@@ -3288,7 +3288,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when26 ? (
+fl5c7bd4bc_show_when26 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 439, 25, 61, 20, ceil(8 * runtime_scale)) ? (
@@ -3296,7 +3296,7 @@ while (runtime_clip_row()) (
 while (runtime_clip_col()) (
 runtime_clip_tile_begin(-1);
 runtime_text_style(2, 2);
-runtime_label_draw_literal(439, 25, 61, 20, 14, "v. 1.0.3", 0.588235, 0.6, 0.568627, 1);
+runtime_label_draw_literal(439, 25, 61, 20, 14, "v. 1.3", 0.588235, 0.6, 0.568627, 1);
 runtime_clip_tile_end(-1);
 );
 );
@@ -3304,7 +3304,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when27 ? (
+fl5c7bd4bc_show_when27 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 200, 283, 31, 20, ceil(8 * runtime_scale)) ? (
@@ -3319,7 +3319,7 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 );
-fl32ba5777_show_when28 ? (
+fl5c7bd4bc_show_when28 ? (
 // ordinary parent paint
 runtime_clip_save();
 runtime_clip_rect(0, 0, 734, 386, 646, 350, 43, 20, ceil(8 * runtime_scale)) ? (
@@ -3348,8 +3348,8 @@ runtime_clip_tile_end(-1);
 runtime_clip_restore();
 // end ordinary parent paint
 gfx_mode = 0; gfx_r = 0.501961; gfx_g = 0.501961; gfx_b = 0.501961; gfx_a = 1;
-gfx_triangle(min(gfx_w, 734 * runtime_scale) - 25, min(gfx_h, 386 * runtime_scale) - 1, min(gfx_w, 734 * runtime_scale) - 1, min(gfx_h, 386 * runtime_scale) - 1, min(gfx_w, 734 * runtime_scale) - 1, min(gfx_h, 386 * runtime_scale) - 25);
-fl32ba5777_last_mouse_cap = mouse_cap;
+gfx_triangle(min(gfx_w, 734 * runtime_scale) - 20, min(gfx_h, 386 * runtime_scale) - 1, min(gfx_w, 734 * runtime_scale) - 1, min(gfx_h, 386 * runtime_scale) - 1, min(gfx_w, 734 * runtime_scale) - 1, min(gfx_h, 386 * runtime_scale) - 20);
+fl5c7bd4bc_last_mouse_cap = mouse_cap;
 mouse_wheel = 0;
 );
 // === FACELIFT END gfx ===

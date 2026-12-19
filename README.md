@@ -5,7 +5,7 @@
 
 **[Full CNF guide: project set-up, the three roles, the sound and every control →](https://heavywateraudio.com/console-noise-floor/)**
 
-Latest CNF version is [1.0.3](https://github.com/heavywateraudio/cnf-jsfx/releases/tag/cnf-facelift-v1.0.3).
+Latest CNF version is [1.3](https://github.com/heavywateraudio/cnf-jsfx/releases/tag/cnf-facelift-v1.3).
 
 A real console is never silent. Every channel, bus and output amp adds a little noise.
 That noise is part of why a console mix feels full and alive.
@@ -238,7 +238,7 @@ THS Master Summer throws away channels 1 and 2 and replaces them with the sum of
 
 ## Download
 
-**[Download CNF_Facelift.jsfx](https://github.com/heavywateraudio/cnf-jsfx/releases/download/cnf-facelift-v1.0.3/CNF_Facelift.jsfx)**
+**[Download CNF_Facelift.jsfx](https://github.com/heavywateraudio/cnf-jsfx/releases/download/cnf-facelift-v1.3/CNF_Facelift.jsfx)**
 
 It's one file with everything inside.
 [View the code](https://github.com/heavywateraudio/cnf-jsfx/blob/master/jsfx/CNF_Facelift.jsfx) on GitHub.
@@ -279,5 +279,5 @@ To install them:
 ## Credits
 
 - DSP: Andy Rx (Heavy Water Audio), v0.1.06, MIT License.
-- GUI: Andy Rx (Heavy Water Audio), v1.0.3, MIT License.
+- GUI: Andy Rx (Heavy Water Audio), v1.3, MIT License.
 - GUI made with [Facelift](https://github.com/heavywateraudio/facelift-jsfx).
